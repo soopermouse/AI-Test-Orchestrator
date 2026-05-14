@@ -1,0 +1,24 @@
+parameters:
+    stripe.secret_key: '%env(STRIPE_SECRET_KEY)%'
+    app.public_url: '%env(APP_PUBLIC_URL)%'
+    stripe.price_starter: '%env(STRIPE_PRICE_STARTER)%'
+    stripe.price_pro: '%env(STRIPE_PRICE_PRO)%'
+    stripe.price_enterprise: '%env(STRIPE_PRICE_ENTERPRISE)%'
+    worker.base_url: '%env(WORKER_BASE_URL)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+    App\:
+        resource: '../src/'
+    App\Service\StripeBillingService:
+        arguments:
+            $secretKey: '%stripe.secret_key%'
+            $publicUrl: '%app.public_url%'
+            $starterPrice: '%stripe.price_starter%'
+            $proPrice: '%stripe.price_pro%'
+            $enterprisePrice: '%stripe.price_enterprise%'
+    App\Service\WorkerClient:
+        arguments:
+            $workerBaseUrl: '%worker.base_url%'
