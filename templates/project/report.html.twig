@@ -1,1 +1,0 @@
-{% extends 'base.html.twig' %}{% block body %}<section class="mx-auto max-w-6xl px-6 py-20"><h1 class="text-4xl font-bold">Test report</h1><p class="mt-4 text-slate-300">Status: {{ run.status }}</p><pre class="mt-8 overflow-auto rounded-2xl bg-black/60 p-6 text-sm text-green-200">{{ run.report|json_encode(constant('JSON_PRETTY_PRINT')) }}</pre></section>{% endblock %}

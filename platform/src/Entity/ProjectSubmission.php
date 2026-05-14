@@ -1,0 +1,3 @@
+<?php
+namespace App\Entity; use Doctrine\ORM\Mapping as ORM;
+#[ORM\Entity] class ProjectSubmission { #[ORM\Id, ORM\GeneratedValue, ORM\Column] public ?int $id=null; #[ORM\Column(length:255)] public string $name; #[ORM\Column(length:500, nullable:true)] public ?string $repoUrl=null; #[ORM\Column(type:'text', nullable:true)] public ?string $specText=null; #[ORM\Column(length:50)] public string $environmentType='docker'; #[ORM\Column(length:50)] public string $status='queued'; #[ORM\Column(type:'json', nullable:true)] public ?array $latestReport=null; #[ORM\Column] public \DateTimeImmutable $createdAt; public function __construct(){ $this->createdAt=new \DateTimeImmutable(); } }

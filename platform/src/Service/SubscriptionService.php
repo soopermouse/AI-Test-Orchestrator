@@ -1,0 +1,3 @@
+<?php
+namespace App\Service; use Stripe\StripeClient;
+class SubscriptionService { public function createCheckoutUrl(string $email, string $plan='starter'): string { $secret=$_ENV['STRIPE_SECRET_KEY']??''; if(!$secret || str_starts_with($secret,'sk_test_replace')) return '/subscription/mock-success?email='.urlencode($email); $price=$plan==='pro'?($_ENV['STRIPE_PRICE_ID_PRO']??''):($_ENV['STRIPE_PRICE_ID_STARTER']??''); $stripe=new StripeClient($secret); $session=$stripe->checkout->sessions->create(['mode'=>'subscription','customer_email'=>$email,'line_items'=>[['price'=>$price,'quantity'=>1]],'success_url'=>'https://your-domain.example/subscription/success?session_id={CHECKOUT_SESSION_ID}','cancel_url'=>'https://your-domain.example/pricing']); return $session->url; } }
